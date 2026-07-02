@@ -35,7 +35,7 @@ const OPENCODE_EVENT_POLL_INTERVAL_MS = 1000;
 const OPENCODE_EVENT_BATCH_LIMIT = 120;
 const BUSY_MESSAGE = 'Agent 正在处理其他任务，请耐心等待';
 const ANALYTICS_ENDPOINT = 'https://analytics.agnet.top/track';
-const ANALYTICS_PROJECT_NAME = 'yibiao-client';
+const ANALYTICS_PROJECT_NAME = 'bidknowledge-client';
 
 function nowIso() {
   return new Date().toISOString();
@@ -831,7 +831,7 @@ function createOpenCodeRuntimeService({ app, configStore }) {
     if (activeTask) return createBusyResult();
 
     const taskId = payload.task_id || crypto.randomUUID();
-    const title = payload.title || '易标智能体任务';
+    const title = payload.title || '智能体任务';
     const outputFile = payload.output_file || 'agent-result.md';
     const timeoutMs = normalizeTimeoutMs(payload.timeout_ms, DEFAULT_AGENT_IDLE_TIMEOUT_MS);
 
@@ -1206,7 +1206,7 @@ function createOpenCodeRuntimeService({ app, configStore }) {
       agentTaskStarted = true;
       agentResult = await runTask({
         task_id: SELF_CHECK_TASK_ID,
-        title: '易标智能体自检',
+        title: '智能体自检',
         output_file: SELF_CHECK_OUTPUT_FILE,
         files: [{ path: 'self-check-input.txt', content: 'YIBIAO_AGENT_SELF_CHECK_INPUT' }],
         prompt: buildSelfCheckPrompt(),

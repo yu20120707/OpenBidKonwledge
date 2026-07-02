@@ -247,7 +247,7 @@ export interface AgentSelfCheckReportExportResult {
   message: string;
 }
 
-export interface YibiaoBridge {
+export interface ClientBridge {
   appName: string;
   platform: string;
   getVersion: () => Promise<string>;

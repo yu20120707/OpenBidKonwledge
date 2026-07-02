@@ -3,12 +3,12 @@ const http = require('node:http');
 const https = require('node:https');
 const path = require('node:path');
 
-const GITHUB_RELEASE_API = 'https://api.github.com/repos/FB208/OpenBidKit_Yibiao/releases/latest';
-const GITHUB_RELEASE_DOWNLOAD_URL = 'https://github.com/FB208/OpenBidKit_Yibiao/releases/latest';
+const GITHUB_RELEASE_API = 'https://api.github.com/repos/yu20120707/OpenBidKonwledge/releases/latest';
+const GITHUB_RELEASE_DOWNLOAD_URL = 'https://github.com/yu20120707/OpenBidKonwledge/releases/latest';
 const GITHUB_PROVIDER_OPTIONS = {
   provider: 'github',
   owner: 'FB208',
-  repo: 'OpenBidKit_Yibiao',
+  repo: 'OpenBidKonwledge',
   releaseType: 'release',
 };
 const CLOUDFLARE_RELEASE_BASE_URL = 'https://openbidkit-oss.agnet.top/release';
@@ -46,7 +46,7 @@ function getUpdateChannel(configStore) {
 
 function requestJson(url, label, headers = {}) {
   return new Promise((resolve, reject) => {
-    const request = https.get(url, { headers: { 'User-Agent': 'yibiao-client', ...headers } }, (response) => {
+    const request = https.get(url, { headers: { 'User-Agent': 'bidknowledge-client', ...headers } }, (response) => {
       if (response.statusCode >= 300 && response.statusCode < 400 && response.headers.location) {
         response.resume();
         requestJson(new URL(response.headers.location, url).toString(), label, headers).then(resolve, reject);
@@ -207,7 +207,7 @@ function sanitizeDownloadFileName(fileName, fallback) {
 }
 
 function getMacDmgDownloadPath(app, release, file) {
-  const fallbackName = `Yibiao-${release.version || 'update'}-mac-${getMacUpdateArch()}.dmg`;
+  const fallbackName = `BidKnowledge-${release.version || 'update'}-mac-${getMacUpdateArch()}.dmg`;
   const fileName = sanitizeDownloadFileName(file?.name, fallbackName);
   return path.join(app.getPath('userData'), 'updates', fileName);
 }
@@ -254,7 +254,7 @@ function downloadFile(url, destinationPath, options = {}, redirectCount = 0) {
 
     let request;
     try {
-      request = requestModuleForUrl(parsedUrl).get(parsedUrl, { headers: { 'User-Agent': 'yibiao-client' } }, (response) => {
+      request = requestModuleForUrl(parsedUrl).get(parsedUrl, { headers: { 'User-Agent': 'bidknowledge-client' } }, (response) => {
         if (response.statusCode >= 300 && response.statusCode < 400 && response.headers.location) {
           response.resume();
           if (redirectCount >= 5) {

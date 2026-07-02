@@ -1,7 +1,7 @@
 import type { ClientConfig } from '../types/config';
 
 const ANALYTICS_ENDPOINT = 'https://analytics.agnet.top/track';
-const PROJECT_NAME = 'yibiao-client';
+const PROJECT_NAME = 'bidknowledge-client';
 const LEGACY_CLIENT_ID_KEY = 'analytics_client_id';
 
 type AnalyticsEvent = 'app_open' | 'page_view' | 'config_usage' | 'resource_click';

@@ -10,7 +10,7 @@ interface TestStep {
   detail?: string;
 }
 
-interface YibiaoBridgeForAgentTest {
+interface ClientBridgeForAgentTest {
   config?: {
     load: () => Promise<{
       api_key?: string;
@@ -57,8 +57,8 @@ const SAMPLE_CHECKLIST = `# 当前固定检查清单
 - 是否提供售后服务承诺
 `;
 
-function getYibiaoBridge(): YibiaoBridgeForAgentTest | undefined {
-  return (window as unknown as { yibiao?: YibiaoBridgeForAgentTest }).yibiao;
+function getClientBridge(): ClientBridgeForAgentTest | undefined {
+  return (window as unknown as { yibiao?: ClientBridgeForAgentTest }).yibiao;
 }
 
 function createInitialSteps(): TestStep[] {
@@ -94,19 +94,19 @@ function OpenCodeAgentTestPage() {
   const [error, setError] = useState('');
   const [busyMessage, setBusyMessage] = useState('');
 
-  const yibiao = useMemo(() => getYibiaoBridge(), []);
+  const clientBridge = useMemo(() => getClientBridge(), []);
 
   useEffect(() => {
     let disposed = false;
-    void yibiao?.agent?.getStatus?.().then((status) => {
+    void clientBridge?.agent?.getStatus?.().then((status) => {
       if (!disposed) setRuntimeStatus(status);
     }).catch(() => undefined);
-    const unsubscribe = yibiao?.agent?.onStatus?.((status) => setRuntimeStatus(status));
+    const unsubscribe = clientBridge?.agent?.onStatus?.((status) => setRuntimeStatus(status));
     return () => {
       disposed = true;
       unsubscribe?.();
     };
-  }, [yibiao]);
+  }, [clientBridge]);
 
   const runTest = async () => {
     if (running) return;
@@ -118,12 +118,12 @@ function OpenCodeAgentTestPage() {
     setSteps(createInitialSteps());
 
     try {
-      if (!yibiao?.config?.load || !yibiao?.agent?.run) {
-        throw new Error('当前 preload 未暴露 yibiao.config.load 或 yibiao.agent.run，请先完成 Main/IPC/preload 改造。');
+      if (!clientBridge?.config?.load || !clientBridge?.agent?.run) {
+        throw new Error('当前 preload 未暴露客户端配置或 Agent 运行接口，请先完成 Main/IPC/preload 改造。');
       }
 
       setSteps((prev) => updateStep(prev, 'config', { status: 'running', detail: '正在读取 configStore 配置' }));
-      const config = await yibiao.config.load();
+      const config = await clientBridge.config.load();
       if (!config?.api_key || !config?.base_url || !config?.model_name) {
         throw new Error('请先在设置页配置文本模型 API Key、Base URL 和模型名称。');
       }
@@ -133,7 +133,7 @@ function OpenCodeAgentTestPage() {
       }));
 
       setSteps((prev) => updateStep(prev, 'agent', { status: 'running', detail: '正在使用常驻 OpenCode Server、OpenCode AI proxy 执行任务' }));
-      const agentResult = await yibiao.agent.run({
+      const agentResult = await clientBridge.agent.run({
         title: 'OpenCode Agent 开发者链路测试',
         task,
         output_file: 'agent-result.md',
@@ -194,8 +194,8 @@ function OpenCodeAgentTestPage() {
     setBusyMessage('');
     setResult(null);
     try {
-      if (!yibiao?.agent?.run) {
-        throw new Error('当前 preload 未暴露 yibiao.agent.run。');
+      if (!clientBridge?.agent?.run) {
+        throw new Error('当前 preload 未暴露 Agent 运行接口。');
       }
       const payload: AgentRunPayload = {
         title: 'OpenCode Agent busy 测试',
@@ -207,8 +207,8 @@ function OpenCodeAgentTestPage() {
         ],
         timeout_ms: 10 * 60 * 1000,
       };
-      const first = yibiao.agent.run(payload);
-      const second = await yibiao.agent.run({ ...payload, title: 'OpenCode Agent busy 测试 - 第二请求' });
+      const first = clientBridge.agent.run(payload);
+      const second = await clientBridge.agent.run({ ...payload, title: 'OpenCode Agent busy 测试 - 第二请求' });
       setResult(second);
       if (isAgentBusyResult(second)) {
         setBusyMessage(second.message || 'Agent 正在处理其他任务，请耐心等待');
@@ -225,7 +225,7 @@ function OpenCodeAgentTestPage() {
     setError('');
     setBusyMessage('');
     try {
-      const status = await yibiao?.agent?.restart?.('developer-page');
+      const status = await clientBridge?.agent?.restart?.('developer-page');
       if (status) setRuntimeStatus(status);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Agent 服务重启失败');

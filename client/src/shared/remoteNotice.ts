@@ -1,5 +1,5 @@
 const NOTICE_ENDPOINT = 'https://analytics.agnet.top/notice';
-const PROJECT_NAME = 'yibiao-client';
+const PROJECT_NAME = 'bidknowledge-client';
 const DISMISSED_NOTICE_ID_KEY = 'remote_notice_dismissed_id';
 const LOG_PREFIX = '[remote-notice]';
 

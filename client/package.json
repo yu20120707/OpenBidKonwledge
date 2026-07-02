@@ -1,8 +1,8 @@
 {
-  "name": "yibiao-client",
+  "name": "bidknowledge-client",
   "version": "0.1.0",
   "private": true,
-  "description": "易标投标工具箱独立桌面客户端",
+  "description": "BidKnowledge 本地投标知识工作台",
   "author": "mark",
   "main": "electron/main.cjs",
   "type": "module",
@@ -12,14 +12,15 @@
     "dist": "npm run build && electron-builder",
     "dist:win": "npm run build && electron-builder --win",
     "dist:mac": "npm run build && electron-builder --mac",
+    "dist:green": "npm run build && electron-builder --win zip",
     "postinstall": "electron-builder install-app-deps",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "smoke:electron-native": "electron scripts/electron-native-smoke.cjs",
     "start": "electron ."
   },
   "build": {
-    "appId": "com.yibiao.openbidkit",
-    "productName": "易标投标工具箱",
+    "appId": "com.bidknowledge.desktop",
+    "productName": "BidKnowledge",
     "copyright": "Copyright © 2026 mark",
     "asar": true,
     "directories": {
@@ -43,8 +44,8 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "FB208",
-        "repo": "OpenBidKit_Yibiao",
+        "owner": "yu20120707",
+        "repo": "OpenBidKonwledge",
         "releaseType": "release"
       }
     ],
@@ -122,7 +123,7 @@
         }
       ]
     },
-    "artifactName": "Yibiao-${version}-${os}-${arch}.${ext}"
+    "artifactName": "BidKnowledge-${version}-${os}-${arch}.${ext}"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.15",

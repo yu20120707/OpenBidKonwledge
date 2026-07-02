@@ -1,9 +1,9 @@
 import * as Tooltip from '@radix-ui/react-tooltip';
 import { useState, type ComponentType, type ReactElement, type SVGProps } from 'react';
 import { getAppMenuItems, getParentMenuItemBySection } from '../app/menuConfig';
+import { isDemoMode } from '../config/featureFlags';
 import type { AppMenuItem, SectionId } from '../shared/types/navigation';
 import { useToast } from '../shared/ui';
-import logoUrl from '../../assets/icon_256.png';
 
 interface SidebarProps {
   activeSection: SectionId;
@@ -12,6 +12,12 @@ interface SidebarProps {
 }
 
 const navigationIcons: Record<SectionId, ComponentType<SVGProps<SVGSVGElement>>> = {
+  demo: BidGenerationIcon,
+  'tender-analysis': DocumentIcon,
+  'risk-analysis': ShieldIcon,
+  'knowledge-hit': ArchiveIcon,
+  'solution-generate': BidGenerationIcon,
+  'json-preview': FlaskIcon,
   'bid-generation': BidGenerationIcon,
   'technical-plan': DocumentIcon,
   'existing-plan-expansion': DocumentIcon,
@@ -67,12 +73,9 @@ function Sidebar({ activeSection, developerMode, onSectionChange }: SidebarProps
       <div className="sidebar-surface" />
 
       <div className="brand-block">
-        <div className="brand-mark" aria-hidden="true">
-          <img src={logoUrl} alt="" />
-        </div>
         <div className="brand-copy">
-          <span>易标</span>
-          <strong>投标工具箱</strong>
+          <span>BidKnowledge</span>
+          <strong>功能工作台</strong>
         </div>
       </div>
 
@@ -132,6 +135,8 @@ async function openExternalUrl(url: string) {
 
 function renderSettingsButton(activeSection: SectionId, onSectionChange: (section: SectionId) => void) {
   const isActive = activeSection === 'settings';
+  const label = isDemoMode ? '模型配置' : '设置';
+  const description = isDemoMode ? '模型与解析参数' : '模型与解析配置';
 
   return (
     <button
@@ -139,14 +144,14 @@ function renderSettingsButton(activeSection: SectionId, onSectionChange: (sectio
       className={`settings-trigger ${isActive ? 'is-active' : ''}`}
       onClick={() => onSectionChange('settings')}
       aria-current={isActive ? 'page' : undefined}
-      aria-label="设置"
+      aria-label={label}
     >
       <span className="nav-icon" aria-hidden="true">
         <GearIcon />
       </span>
       <span className="settings-copy">
-        <strong>设置</strong>
-        <small>模型与解析配置</small>
+        <strong>{label}</strong>
+        <small>{description}</small>
       </span>
     </button>
   );

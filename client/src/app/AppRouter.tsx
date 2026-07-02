@@ -1,8 +1,15 @@
 import { useEffect, useState } from 'react';
 import type { SectionId } from '../shared/types/navigation';
 import { getAppMenuItemById } from './menuConfig';
+import { defaultSection, isSectionEnabled } from '../config/featureFlags';
 import BidOpportunityPage from '../features/bid-opportunity/pages/BidOpportunityPage';
 import BusinessBidPage from '../features/business-bid/pages/BusinessBidPage';
+import DemoHomePage from '../features/demo/pages/DemoHomePage';
+import JsonPreviewPage from '../features/json-preview/pages/JsonPreviewPage';
+import KnowledgeHitPage from '../features/knowledge-hit/pages/KnowledgeHitPage';
+import RiskAnalysisPage from '../features/risk-analysis/pages/RiskAnalysisPage';
+import SolutionGeneratePage from '../features/solution-generate/pages/SolutionGeneratePage';
+import TenderAnalysisPage from '../features/tender-analysis/pages/TenderAnalysisPage';
 import DeveloperDemoPage, { isDeveloperDemoSection } from '../features/developer/pages/DeveloperDemoPage';
 import OpenCodeAgentTestPage from '../features/developer/pages/OpenCodeAgentTestPage';
 import DeveloperTestPage from '../features/developer/pages/DeveloperTestPage';
@@ -25,24 +32,37 @@ interface AppRouterProps {
 }
 
 function AppRouter({ activeSection, developerMode, onDeveloperModeChange, onSectionChange, registerLeaveGuard }: AppRouterProps) {
-  const activeMenuItem = getAppMenuItemById(activeSection, developerMode);
+  const visibleSection = isSectionEnabled(activeSection, developerMode) ? activeSection : defaultSection;
+  const activeMenuItem = getAppMenuItemById(visibleSection, developerMode);
   const [editingTemplateId, setEditingTemplateId] = useState<string | null>(null);
 
   useEffect(() => {
-    if (activeSection !== 'my-templates') {
+    if (visibleSection !== 'my-templates') {
       setEditingTemplateId(null);
     }
-  }, [activeSection]);
+  }, [visibleSection]);
 
   if (activeMenuItem?.children?.length) {
     return <SecondaryMenuPage menuItem={activeMenuItem} onNavigate={onSectionChange} />;
   }
 
-  if (isDeveloperDemoSection(activeSection)) {
-    return <DeveloperDemoPage sectionId={activeSection} />;
+  if (isDeveloperDemoSection(visibleSection)) {
+    return <DeveloperDemoPage sectionId={visibleSection} />;
   }
 
-  switch (activeSection) {
+  switch (visibleSection) {
+    case 'demo':
+      return <DemoHomePage onSectionChange={onSectionChange} />;
+    case 'tender-analysis':
+      return <TenderAnalysisPage />;
+    case 'risk-analysis':
+      return <RiskAnalysisPage />;
+    case 'knowledge-hit':
+      return <KnowledgeHitPage />;
+    case 'solution-generate':
+      return <SolutionGeneratePage />;
+    case 'json-preview':
+      return <JsonPreviewPage />;
     case 'technical-plan':
       return <TechnicalPlanHome workflowKind="technical-plan" registerLeaveGuard={registerLeaveGuard} onSectionChange={onSectionChange} />;
     case 'existing-plan-expansion':

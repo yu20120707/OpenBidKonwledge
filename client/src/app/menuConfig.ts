@@ -1,9 +1,10 @@
 import type { AppMenuItem, SectionId } from '../shared/types/navigation';
+import { isDemoMode } from '../config/featureFlags';
 
 const githubStarNotice = {
   message: '正在开发中，在github给作者点个star，可以加速开发。',
   actionLabel: '点此直达',
-  externalUrl: 'https://github.com/FB208/OpenBidKit_Yibiao',
+  externalUrl: 'https://github.com/yu20120707/OpenBidKonwledge',
 };
 
 export const appMenuItems: AppMenuItem[] = [
@@ -111,6 +112,39 @@ export const appMenuItems: AppMenuItem[] = [
   },
 ];
 
+const demoMenuItems: AppMenuItem[] = [
+  {
+    id: 'demo',
+    label: '一键演示',
+    description: 'AI 投标能力演示路径',
+  },
+  {
+    id: 'tender-analysis',
+    label: '招标文件解析',
+    description: '项目画像、采购类型和需求识别',
+  },
+  {
+    id: 'risk-analysis',
+    label: '评分/废标识别',
+    description: '评分项、废标项和扣分风险',
+  },
+  {
+    id: 'knowledge-hit',
+    label: '知识库命中',
+    description: '历史方案知识卡片命中结果',
+  },
+  {
+    id: 'solution-generate',
+    label: '方案模块生成',
+    description: '按规则生成候选方案模块',
+  },
+  {
+    id: 'json-preview',
+    label: 'JSON输出预览',
+    description: '结构化 AI 能力输出',
+  },
+];
+
 const developerMenuItems: AppMenuItem[] = [
   {
     id: 'developer-test',
@@ -152,6 +186,10 @@ const developerMenuItems: AppMenuItem[] = [
 ];
 
 export function getAppMenuItems(developerMode: boolean): AppMenuItem[] {
+  if (isDemoMode) {
+    return demoMenuItems;
+  }
+
   return developerMode ? [...appMenuItems, ...developerMenuItems] : appMenuItems;
 }
 

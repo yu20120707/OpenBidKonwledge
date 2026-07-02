@@ -3,6 +3,7 @@ import AppRouter from './app/AppRouter';
 import GpuHardwareAccelerationPrompt from './app/GpuHardwareAccelerationPrompt';
 import UpdateNotifier from './app/UpdateNotifier';
 import AppShell from './components/AppShell';
+import { defaultSection, isSectionEnabled } from './config/featureFlags';
 import { trackAppOpen, trackConfigUsage, trackPageView } from './shared/analytics/analytics';
 import type { SectionId } from './shared/types/navigation';
 
@@ -11,7 +12,7 @@ function isDeveloperSection(section: SectionId) {
 }
 
 function App() {
-  const [activeSection, setActiveSection] = useState<SectionId>('bid-generation');
+  const [activeSection, setActiveSection] = useState<SectionId>(defaultSection);
   const [developerMode, setDeveloperMode] = useState(false);
   const leaveGuardRef = useRef<((nextSection?: string) => Promise<boolean>) | null>(null);
 
@@ -32,12 +33,21 @@ function App() {
 
   useEffect(() => {
     if (!developerMode && isDeveloperSection(activeSection)) {
-      setActiveSection('bid-generation');
+      setActiveSection(defaultSection);
+      return;
+    }
+
+    if (!isSectionEnabled(activeSection, developerMode)) {
+      setActiveSection(defaultSection);
     }
   }, [activeSection, developerMode]);
 
   const requestSectionChange = async (section: SectionId) => {
     if (section === activeSection) {
+      return;
+    }
+    if (!isSectionEnabled(section, developerMode)) {
+      setActiveSection(defaultSection);
       return;
     }
     const allowed = await (leaveGuardRef.current?.(section) ?? Promise.resolve(true));

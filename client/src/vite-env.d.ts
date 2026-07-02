@@ -1,10 +1,10 @@
 /// <reference types="vite/client" />
 
-import type { YibiaoBridge } from './shared/types';
+import type { ClientBridge } from './shared/types';
 
 declare global {
   interface Window {
-    yibiao?: YibiaoBridge;
+    yibiao?: ClientBridge;
     yibiaoClient?: {
       appName: string;
       platform: string;

@@ -1,4 +1,10 @@
 export type SectionId =
+  | 'demo'
+  | 'tender-analysis'
+  | 'risk-analysis'
+  | 'knowledge-hit'
+  | 'solution-generate'
+  | 'json-preview'
   | 'bid-generation'
   | 'technical-plan'
   | 'existing-plan-expansion'
@@ -34,7 +40,7 @@ export interface AppSubMenuItem {
   id: SectionId;
   label: string;
   description: string;
-  icon?: 'document' | 'expand' | 'briefcase' | 'compare' | 'shield' | 'code' | 'prompt' | 'file' | 'export' | 'tool';
+  icon?: 'document' | 'expand' | 'briefcase' | 'compare' | 'shield' | 'code' | 'prompt' | 'file' | 'export' | 'tool' | 'demo' | 'json';
   notice?: AppMenuNotice;
 }
 

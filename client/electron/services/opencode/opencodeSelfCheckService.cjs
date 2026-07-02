@@ -395,7 +395,7 @@ function compactSelfCheckError(error) {
 }
 
 function buildSelfCheckPrompt() {
-  return `请完成易标智能体自检。
+  return `请完成智能体自检。
 
 要求：
 1. 阅读 self-check-input.txt。
@@ -551,7 +551,7 @@ function buildSelfCheckReportMarkdown(input = {}) {
   const diagnostics = result.diagnostics || result.error || {};
   const steps = Array.isArray(result.steps) ? result.steps : [];
   const lines = [
-    '# 易标智能体自检报告',
+    '# 智能体自检报告',
     '',
     '## 自动诊断结论',
     '',

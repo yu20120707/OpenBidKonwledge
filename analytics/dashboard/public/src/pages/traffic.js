@@ -3,6 +3,12 @@ import { renderTable } from '../render.js';
 import { state } from '../state.js';
 
 const pageLabels = {
+  demo: 'AI投标Demo - 一键演示',
+  'tender-analysis': 'AI投标Demo - 招标文件解析',
+  'risk-analysis': 'AI投标Demo - 评分/废标识别',
+  'knowledge-hit': 'AI投标Demo - 知识库命中',
+  'solution-generate': 'AI投标Demo - 方案模块生成',
+  'json-preview': 'AI投标Demo - JSON输出预览',
   'bid-generation': '标书生成',
   'technical-plan': '技术方案',
   'existing-plan-expansion': '标书生成 - 已有方案扩写',
